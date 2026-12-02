@@ -16,6 +16,18 @@ without ZOTAC FireStorm running in the background.
 > da software pesanti in background, anche se ufficiali: da quando ho acquistato questa scheda,
 > tenere FireStorm sempre attivo era l'unica possibilità, e volevo un'alternativa più leggera.*
 
+> **Current limitations:** only **static colors** and **off** are supported. Lighting effects
+> (breathing, color cycle, etc.) are not implemented, and there are no plans to add them for now.
+> Software effects from the OpenRGB Effects plugin are **not recommended** on this card: they send
+> continuous writes to the lighting controller, which has not been tested and may wear out its
+> memory if the controller saves every command.
+>
+> *Limitazioni attuali: sono supportati solo i **colori fissi** e lo **spegnimento**. Gli effetti
+> di luce (respiro, ciclo colori, ecc.) non sono implementati e per ora non è previsto aggiungerli.
+> Gli effetti software del plugin Effects di OpenRGB sono **sconsigliati** su questa scheda: inviano
+> scritture continue al controller delle luci, cosa non testata che potrebbe usurarne la memoria se
+> il controller salva ogni comando.*
+
 ## Why this exists
 
 This plugin was born from the need to save as much RAM (and resources in general) as possible
