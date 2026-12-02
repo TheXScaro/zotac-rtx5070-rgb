@@ -4,6 +4,33 @@ Control the SPECTRA lighting of the **ZOTAC GAMING GeForce RTX 5070 SOLID OC**
 (PCI `10DE:2F04`, subsystem `19DA:1764`) from **OpenRGB** or from a tiny PowerShell script,
 without ZOTAC FireStorm running in the background.
 
+## Why this exists
+
+This plugin was born from the need to save as much RAM (and resources in general) as possible
+and to keep as few programs running as possible. Commercial RGB software stays in the background
+using a lot of resources, while OpenRGB can stay closed and use nothing at all: the devices keep
+the last color on their own.
+
+The problem was this particular card, the **ZOTAC GAMING GeForce RTX 5070 SOLID OC**: it did not
+accept any commands except the ones sent by ZOTAC FireStorm. So, with the help of AI and other
+tools, I intercepted the functions FireStorm uses to drive the RGB and reproduced them, which gave
+me full control over the lighting. That way I got rid of both FireStorm and SignalRGB in one go.
+
+<details>
+<summary>Italiano</summary>
+
+Questo plugin nasce dall'esigenza di risparmiare più RAM possibile (e risorse in generale) e di
+avere meno programmi attivi possibili. I software commerciali per la gestione dell'RGB rimangono
+in background consumando un sacco di risorse, OpenRGB invece può rimanere chiuso e non consumare
+nulla. Il problema è che questa scheda video in particolare, la **ZOTAC GAMING GeForce RTX 5070
+SOLID OC**, non accettava altri comandi all'infuori di quelli di FireStorm. Quindi, con l'aiuto
+dell'IA e di altri software, ho intercettato le funzioni che gestiscono l'RGB emulando FireStorm,
+ottenendo il controllo sull'RGB. Così ho eliminato FireStorm e SignalRGB in un colpo solo.
+
+</details>
+
+## Status
+
 OpenRGB 1.1 detects the card's I2C bus but does not support this model
 ([OpenRGB issue #4730](https://gitlab.com/CalcProgrammer1/OpenRGB/-/issues/4730)).
 The protocol was captured from FireStorm and is documented in [PROTOCOL.md](PROTOCOL.md).
@@ -20,13 +47,14 @@ The protocol was captured from FireStorm and is documented in [PROTOCOL.md](PROT
 3. Close FireStorm. A new device **ZOTAC GAMING GeForce RTX 5070 SOLID OC** appears in the
    *Devices* tab with two modes: **Static** (any color) and **Off**.
 
-It works with profiles and with the OpenRGB command line, e.g.:
+Pick a color and press **Apply to selection** (or **Apply to all devices**). Brightness and
+speed are greyed out on purpose: only static color and off are supported for now (see
+[PROTOCOL.md](PROTOCOL.md) – unknowns).
 
-```
-OpenRGB.exe --noautoconnect -m static -c FF1E00
-```
+Requirements: OpenRGB **1.1** for Windows (plugin API 5), run as Administrator, NVIDIA driver
+installed. OpenRGB's command-line mode does not load plugins; for scripts use Option 2.
 
-Requirements: OpenRGB **1.1** for Windows (plugin API 5), NVIDIA driver installed.
+Tested on: OpenRGB 1.1 (8e16de2), Windows 11, ZOTAC GAMING GeForce RTX 5070 SOLID OC.
 
 ## Option 2 – PowerShell script (no OpenRGB)
 
