@@ -28,6 +28,10 @@ reacted the same way.
 
 Notes:
 
+* The address and speed match OpenRGB
+  [merge request !2625](https://gitlab.com/CalcProgrammer1/OpenRGB/-/merge_requests/2625)
+  ("Controller slave address 0x4A, speed 10 kHz"), which lists this card – an independent
+  confirmation.
 * The address is **not** `0x4B` (used by OpenRGB's `ZotacBlackwellGPUController` for the
   RTX 5080 AMP Extreme / 5090 SOLID OC) and **not** `0x49`.
 * With `display_mask = 0` and `is_ddc_port = 0` (what OpenRGB's NvAPI bus uses) the card did

@@ -47,6 +47,12 @@ OpenRGB 1.1 detects the card's I2C bus but does not support this model
 ([OpenRGB issue #4730](https://gitlab.com/CalcProgrammer1/OpenRGB/-/issues/4730)).
 The protocol was captured from FireStorm and is documented in [PROTOCOL.md](PROTOCOL.md).
 
+Native support is in progress upstream: OpenRGB
+[merge request !2625](https://gitlab.com/CalcProgrammer1/OpenRGB/-/merge_requests/2625) by
+peterberendi covers newer ZOTAC cards, including the RTX 5070 SOLID OC, and uses the same
+controller address (`0x4A`, 10 kHz) found here. Until it is part of an OpenRGB release, this
+repository is meant as a stopgap; once official support is available, you should use that instead.
+
 > Only tested on the RTX 5070 **SOLID OC** with subsystem `19DA:1764`. Both tools check the
 > PCI IDs and write nothing on any other card.
 
