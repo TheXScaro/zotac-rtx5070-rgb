@@ -4,6 +4,15 @@ Control the SPECTRA lighting of the **ZOTAC GAMING GeForce RTX 5070 SOLID OC**
 (PCI `10DE:2F04`, subsystem `19DA:1764`) from **OpenRGB** or from a tiny PowerShell script,
 without ZOTAC FireStorm running in the background.
 
+> **A note from the author:** I have no idea how GitHub works, and everything here – the text of
+> this repository and all the code – was written by AI. I just wanted to share this tool, because
+> ever since I bought this card I always had to keep FireStorm running too, which annoyed me a lot.
+>
+> *Nota dell'autore: non ho idea di come funzioni GitHub e tutto quello che trovi qui – i testi di
+> questo repository e tutto il codice – è stato scritto dall'IA. Volevo solo condividere questo
+> strumento, visto che da quando ho comprato questa scheda ho sempre dovuto tenere aperto anche
+> FireStorm, con grande fastidio.*
+
 ## Why this exists
 
 This plugin was born from the need to save as much RAM (and resources in general) as possible
