@@ -1,0 +1,63 @@
+name: Build OpenRGB plugin
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          path: plugin-repo
+
+      - name: Checkout OpenRGB 1.1 sources (headers only are used)
+        run: git clone --depth 1 --branch release_1.1 https://gitlab.com/CalcProgrammer1/OpenRGB.git OpenRGB
+
+      - name: Install Qt 6.8.3 (same as OpenRGB 1.1 for Windows)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win64_msvc2022_64'
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configure
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { 'dev' }
+          cmake -S plugin-repo/plugin -B build -G "Visual Studio 17 2022" -A x64 `
+            -DOPENRGB_SRC_DIR="$env:GITHUB_WORKSPACE/OpenRGB" `
+            -DPLUGIN_VERSION="$version" -DPLUGIN_COMMIT="$($env:GITHUB_SHA.Substring(0,7))"
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Rename
+        shell: pwsh
+        run: Copy-Item build/Release/OpenRGBZotacRTX5070Plugin.dll OpenRGBZotacRTX5070Plugin_OpenRGB-1.1_Windows_64.dll
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenRGBZotacRTX5070Plugin_OpenRGB-1.1_Windows_64
+          path: OpenRGBZotacRTX5070Plugin_OpenRGB-1.1_Windows_64.dll
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: OpenRGBZotacRTX5070Plugin_OpenRGB-1.1_Windows_64.dll
